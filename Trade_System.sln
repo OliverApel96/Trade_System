@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trade_System", "Trade_System.csproj", "{5F7780AA-C423-6ADF-6B52-C75D14F3C459}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F7780AA-C423-6ADF-6B52-C75D14F3C459}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F7780AA-C423-6ADF-6B52-C75D14F3C459}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F7780AA-C423-6ADF-6B52-C75D14F3C459}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F7780AA-C423-6ADF-6B52-C75D14F3C459}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6ABFBEF9-C81A-4423-8CA0-1288233D37F9}
+	EndGlobalSection
+EndGlobal
