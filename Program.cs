@@ -1,4 +1,5 @@
-﻿using App;
+﻿using System.Diagnostics.Tracing;
+using App;
 
 
 
@@ -21,10 +22,10 @@ while (isrunning)
       case Menu.None:
         Console.Clear();
         Console.WriteLine("Welcome to the Trading site");
-        Console.WriteLine("Please choose an option 1-3");
+        Console.WriteLine("Choose an option 1-3");
         Console.WriteLine("1. Login");
         Console.WriteLine("2. Register");
-        Console.WriteLine("3. Exit");
+        Console.WriteLine("3. Exit Site");
 
         switch (Console.ReadLine())
         {
@@ -38,6 +39,35 @@ while (isrunning)
             isrunning = false;
             break;
         }
+        break;
+      case Menu.Login:
+        Console.Clear();
+        Console.WriteLine("Login to your account");
+        Console.Write("Enter Username: ");
+        string username = Console.ReadLine();
+        Console.Clear();
+
+        Console.Write("Enter your Password");
+        string password = Console.ReadLine();
+        Console.Clear();
+
+        foreach (User user in users)
+        {
+          if (user.TryLogin(username, password))
+          {
+            active_user = user;
+            currentMenu = Menu.Main;
+            break;
+          }
+        }
+        if (active_user == null)
+        {
+          Console.WriteLine("Could not find a User");
+          Console.WriteLine("Press ENTER to quit");
+          Console.ReadLine();
+          currentMenu = Menu.None;
+        }
+
         break;
     }
   }
