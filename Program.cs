@@ -21,7 +21,7 @@ while (isrunning)
     {
       case Menu.None:
         Console.Clear();
-        Console.WriteLine("Welcome to the Trading site");
+        Console.WriteLine(" --- Welcome to the Trading site --- ");
         Console.WriteLine("Choose an option 1-3");
         Console.WriteLine("1. Login");
         Console.WriteLine("2. Register");
@@ -67,6 +67,31 @@ while (isrunning)
           Console.ReadLine();
           currentMenu = Menu.None;
         }
+        break;
+
+      case Menu.Register:
+        Console.Clear();
+        Console.WriteLine(" --- User registration --- ");
+        Console.Write("Enter a Username: ");
+        string newUsername = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(newUsername))
+        {
+          Console.WriteLine("Username can't be empty, press ENTER to return");
+          Console.ReadLine();
+          currentMenu = Menu.None;
+          break;
+        }
+        bool userExists = false;
+        foreach (User user in users)
+        {
+          if (u.UserName == newUsername)
+          {
+            userExists = true;
+            break;
+          }
+        }
+
 
         break;
     }
