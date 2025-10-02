@@ -47,7 +47,7 @@ while (isrunning)
         string username = Console.ReadLine();
         Console.Clear();
 
-        Console.Write("Enter your Password");
+        Console.Write("Enter your Password: ");
         string password = Console.ReadLine();
         Console.Clear();
 
