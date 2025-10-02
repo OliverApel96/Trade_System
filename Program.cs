@@ -85,14 +85,32 @@ while (isrunning)
         bool userExists = false;
         foreach (User user in users)
         {
-          if (u.UserName == newUsername)
+          if (user.UserName == newUsername)
           {
             userExists = true;
             break;
           }
         }
-
-
+        if (userExists)
+        {
+          Console.WriteLine("Username already exists! Press ENTER to return");
+          Console.ReadLine();
+          currentMenu = Menu.None;
+          break;
+        }
+        Console.Write("Please enter a password: ");
+        string newPassword = Console.ReadLine();
+        if (string.IsNullOrWhiteSpace(newPassword))
+        {
+          Console.WriteLine("Password can't be empty! Press ENTER to return");
+          Console.ReadLine();
+          currentMenu = Menu.None;
+          break;
+        }
+        users.Add(new User(newUsername, newPassword));
+        Console.WriteLine("Registration was Successful, Welcome!");
+        Console.ReadLine();
+        currentMenu = Menu.Login;
         break;
     }
   }
