@@ -1,5 +1,3 @@
-using System.ComponentModel;
-
 namespace App;
 
 class User
@@ -17,6 +15,5 @@ class User
   {
     return username == UserName && password == Password;
   }
-
 
 }

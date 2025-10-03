@@ -1,13 +1,25 @@
-﻿using System.Diagnostics.Tracing;
-using App;
-
-
+﻿using App;
 
 List<User> users = new List<User>();
+if (File.Exists("users.csv"))
+{
+  string[] lines = File.ReadAllLines("users.csv");
+  foreach (string line in lines)
+  {
+    string[] userData = line.Split(',');
+    if (userData.Length == 2)
+    {
+
+      users.Add(new User(userData[0], userData[1]));
+    }
+  }
+}
+
+// läs in text fil
 
 users.Add(new User("Tester", "Pass"));
 
-User? active_user = null;
+User active_user = null;
 Menu currentMenu = Menu.None;
 
 
@@ -40,6 +52,7 @@ while (isrunning)
             break;
         }
         break;
+
       case Menu.Login:
         Console.Clear();
         Console.WriteLine("Login to your account");
@@ -107,8 +120,15 @@ while (isrunning)
           currentMenu = Menu.None;
           break;
         }
+        Console.Clear();
+        User newUser = new User(newUsername, newPassword);
         users.Add(new User(newUsername, newPassword));
-        Console.WriteLine("Registration was Successful, Welcome!");
+        List<string> newLine = new List<string> { $"{newUser.UserName},{newUser.Password}" };
+        File.AppendAllLines("users.csv", newLine);
+
+        // save the List<User> to a file
+
+        Console.WriteLine("Registration was Successful, Welcome! Press Enter to continue");
         Console.ReadLine();
         currentMenu = Menu.Login;
         break;

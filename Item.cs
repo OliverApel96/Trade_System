@@ -4,9 +4,9 @@ class Item
 {
   public string Name;
   public string Description;
-  public string Owner;
+  public User Owner;
 
-  public Item(string name, string description, string owner)
+  public Item(string name, string description, User owner)
   {
     Name = name;
     Description = description;
