@@ -131,7 +131,79 @@ while (isrunning)
         break;
     }
   }
+  else
+  {
+    switch (currentMenu)
+    {
+      case Menu.Main:
+        Console.Clear();
+        Console.WriteLine($"Welcome, {active_user.UserName}! ");
+        Console.WriteLine("1. Add item");
+        Console.WriteLine("2. Show items");
+        Console.WriteLine("3. Logout");
+        Console.WriteLine("Choose an option 1-3");
+
+        switch (Console.ReadLine())
+        {
+          case "1":
+            currentMenu = Menu.Trade;
+            break;
+
+          case "2":
+            Console.Clear();
+            Console.WriteLine("Your items");
+
+            bool hasItems = false;
+            foreach (var item in items)
+            {
+              if (item.Owner == active_user)
+              {
+                Console.WriteLine($"- {item.Name}: {item.Description}");
+                hasItems = true;
+              }
+            }
+            if (hasItems == false)
+            {
+              Console.WriteLine("You dont have any items");
+            }
+            Console.WriteLine("Press ENTER to return");
+            Console.ReadLine();
+            break;
+
+          case "3":
+            active_user = null;
+            currentMenu = Menu.None;
+            break;
+        }
+        break;
+
+      case Menu.Trade:
+        Console.Clear();
+        Console.WriteLine("Add new item");
+        Console.Write("Enter item name: ");
+        string itemName = Console.ReadLine();
+
+        Console.Write("Enter item description: ");
+        string itemDesc = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(itemName) || string.IsNullOrWhiteSpace(itemDesc))
+        {
+          Console.WriteLine("Name and descritpion must be filled in, press ENTER to return");
+          Console.ReadLine();
+          currentMenu = Menu.Main;
+          break;
+        }
+
+        Item newItem = new Item(itemName, itemDesc, active_user);
+        items.Add(newItem);
+        Console.WriteLine("Your item has been added, press ENTER to return");
+        Console.ReadLine();
+        currentMenu = Menu.Main;
+        break;
+    }
+  }
 }
+
 
 
 
