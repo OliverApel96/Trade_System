@@ -2,12 +2,11 @@ namespace App;
 
 class Trade
 {
-  public string Item;
-  public string Buyer;
-  public string Seller;
+  public Item Item;
+  public User Buyer;
+  public User Seller;
   public TradeStatus Status;
-
-  public Trade(string item, string buyer, string seller, TradeStatus status)
+  public Trade(Item item, User buyer, User seller, TradeStatus status)
   {
     Item = item;
     Buyer = buyer;

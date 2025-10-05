@@ -1,6 +1,7 @@
 ﻿using App;
 
 List<User> users = new List<User>();
+List<Item> items = new List<Item>();
 if (File.Exists("users.csv"))
 {
   string[] lines = File.ReadAllLines("users.csv");
@@ -9,19 +10,15 @@ if (File.Exists("users.csv"))
     string[] userData = line.Split(',');
     if (userData.Length == 2)
     {
-
       users.Add(new User(userData[0], userData[1]));
     }
   }
 }
 
-// läs in text fil
-
 users.Add(new User("Tester", "Pass"));
 
 User active_user = null;
 Menu currentMenu = Menu.None;
-
 
 bool isrunning = true;
 
