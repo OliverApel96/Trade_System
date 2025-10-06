@@ -169,7 +169,8 @@ while (isrunning)
         Console.WriteLine($"Welcome, {active_user.UserName}! ");
         Console.WriteLine("1. Add item");
         Console.WriteLine("2. Show items");
-        Console.WriteLine("3. Logout");
+        Console.WriteLine("3. Show all items up for trade");
+        Console.WriteLine("4. Logout");
         Console.WriteLine("Choose an option 1-3");
 
         switch (Console.ReadLine())
@@ -200,6 +201,24 @@ while (isrunning)
             break;
 
           case "3":
+            Console.WriteLine("--- Items up for trade ---");
+
+            if (items.Count == 0)
+            {
+              Console.WriteLine("No items up for trade");
+            }
+            else
+            {
+              foreach (var item in items)
+              {
+                Console.WriteLine($"* {item.Name}: {item.Description} (Owner: {item.Owner.UserName})");
+              }
+            }
+            Console.WriteLine("Press ENTER to return");
+            Console.ReadLine();
+            break;
+
+          case "4":
             active_user = null;
             currentMenu = Menu.None;
             break;
@@ -230,7 +249,6 @@ while (isrunning)
         Console.ReadLine();
         currentMenu = Menu.Main;
         break;
-
     }
   }
 }
