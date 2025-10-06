@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using App;
+﻿using App;
 
 List<User> users = new List<User>();
 List<Item> items = new List<Item>();
@@ -171,7 +170,7 @@ while (isrunning)
         Console.WriteLine($"Welcome, {active_user.UserName}! ");
         Console.WriteLine("1. Add item");
         Console.WriteLine("2. Show my items");
-        Console.WriteLine("3. Show all items up for trade");
+        Console.WriteLine("3. Show all items on the site");
         Console.WriteLine("4. Trade Items");
         Console.WriteLine("5. See your trade requests");
         Console.WriteLine("6. Logout");
@@ -242,7 +241,7 @@ while (isrunning)
               Console.ReadLine();
               break;
             }
-            Console.Write("Enter the number of item you want to trade: ");
+            Console.Write("Enter the number of the item you want to trade: ");
             string input = Console.ReadLine();
 
             if (int.TryParse(input, out int choice) && choice >= 1 && choice <= avalibleItems.Count)
@@ -259,6 +258,61 @@ while (isrunning)
             Console.WriteLine("Press ENTER to return");
             Console.ReadLine();
             break;
+
+          case "5":
+            Console.Clear();
+            Console.WriteLine("Trade requests");
+
+            List<Trade> incoming = new List<Trade>();
+            foreach (var trade in trades)
+            {
+              if (trade.Seller == active_user && trade.Status == TradeStatus.Pending)
+              {
+                incoming.Add(trade);
+              }
+            }
+            if (incoming.Count == 0)
+            {
+              Console.WriteLine("No trade requests pending");
+              Console.ReadLine();
+              break;
+            }
+
+            int tradeIndex = 1;
+            foreach (var trade in incoming)
+            {
+              Console.WriteLine($"{tradeIndex}. {trade.Buyer.UserName} wants to trade for your {trade.Item.Name}");
+              tradeIndex++;
+            }
+            Console.WriteLine("Press the number to respond or 0 to go back");
+            string tradeInput = Console.ReadLine();
+            if (int.TryParse(tradeInput, out int tradeChoice) && tradeChoice >= 1 && tradeChoice <= incoming.Count)
+            {
+              Trade selectedTrade = incoming[tradeChoice - 1];
+              Console.Write("Accept trade? (yes/no): ");
+              string response = Console.ReadLine().ToLower();
+
+              if (response == "yes")
+              {
+                selectedTrade.Status = TradeStatus.Accepted;
+                selectedTrade.Item.Owner = selectedTrade.Buyer;
+                Console.WriteLine("Trade accepted, the ownership has changed.");
+              }
+              else
+              {
+                selectedTrade.Status = TradeStatus.Denied;
+                Console.WriteLine("Trade denied.");
+              }
+            }
+            else if (tradeChoice != 0)
+            {
+              Console.WriteLine("Invalid choice.");
+            }
+
+            Console.WriteLine("Press ENTER to return.");
+            Console.ReadLine();
+            break;
+
 
           case "6":
             active_user = null;
