@@ -1,7 +1,9 @@
-﻿using App;
+﻿using System.Runtime.CompilerServices;
+using App;
 
 List<User> users = new List<User>();
 List<Item> items = new List<Item>();
+List<Trade> trades = new List<Trade>();
 if (File.Exists("users.csv"))
 {
   string[] lines = File.ReadAllLines("users.csv");
@@ -168,10 +170,12 @@ while (isrunning)
         Console.Clear();
         Console.WriteLine($"Welcome, {active_user.UserName}! ");
         Console.WriteLine("1. Add item");
-        Console.WriteLine("2. Show items");
+        Console.WriteLine("2. Show my items");
         Console.WriteLine("3. Show all items up for trade");
-        Console.WriteLine("4. Logout");
-        Console.WriteLine("Choose an option 1-3");
+        Console.WriteLine("4. Trade Items");
+        Console.WriteLine("5. See your trade requests");
+        Console.WriteLine("6. Logout");
+        Console.WriteLine("Choose an option 1-6");
 
         switch (Console.ReadLine())
         {
@@ -203,7 +207,7 @@ while (isrunning)
           case "3":
             Console.WriteLine("--- Items up for trade ---");
 
-            if (items.Count == 0)
+            if (items.Count == 0) // kollar så det finns items, Count räknar objekt i listan.
             {
               Console.WriteLine("No items up for trade");
             }
@@ -217,8 +221,46 @@ while (isrunning)
             Console.WriteLine("Press ENTER to return");
             Console.ReadLine();
             break;
-
           case "4":
+            Console.Clear();
+            Console.WriteLine("Trade Request");
+            List<Item> avalibleItems = new List<Item>();
+            int index = 1;
+
+            foreach (var item in items)
+            {
+              if (item.Owner != active_user)
+              {
+                Console.WriteLine($"{index}. {item.Name} ({item.Description}) - Owner: {item.Owner.UserName}");
+                avalibleItems.Add(item);
+                index++;
+              }
+            }
+            if (avalibleItems.Count == 0)
+            {
+              Console.WriteLine("No items avalible for trade");
+              Console.ReadLine();
+              break;
+            }
+            Console.Write("Enter the number of item you want to trade: ");
+            string input = Console.ReadLine();
+
+            if (int.TryParse(input, out int choice) && choice >= 1 && choice <= avalibleItems.Count)
+            {
+              Item selectedItem = avalibleItems[choice - 1];
+              trades.Add(new Trade(selectedItem, active_user, selectedItem.Owner, TradeStatus.Pending));
+              Console.WriteLine("Trade request has been sent!");
+            }
+            else
+            {
+              Console.WriteLine("Invalid choice");
+            }
+
+            Console.WriteLine("Press ENTER to return");
+            Console.ReadLine();
+            break;
+
+          case "6":
             active_user = null;
             currentMenu = Menu.None;
             break;
