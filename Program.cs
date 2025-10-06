@@ -14,6 +14,35 @@ if (File.Exists("users.csv"))
     }
   }
 }
+if (File.Exists("items.csv"))
+{
+  string[] itemsLines = File.ReadAllLines("items.csv");
+  foreach (string line in itemsLines)
+  {
+    string[] itemData = line.Split(',');
+    if (itemData.Length >= 3)
+    {
+      string itemName = itemData[0];
+      string itemDesc = itemData[1];
+      string ownerName = itemData[2];
+
+      //för att hitta ägaren till item
+      User owner = null;
+      foreach (var user in users)
+      {
+        if (user.UserName == ownerName)
+        {
+          owner = user;
+          break;
+        }
+      }
+      if (owner != null)
+      {
+        items.Add(new Item(itemName, itemDesc, owner));
+      }
+    }
+  }
+}
 
 users.Add(new User("Tester", "Pass"));
 
@@ -158,7 +187,7 @@ while (isrunning)
             {
               if (item.Owner == active_user)
               {
-                Console.WriteLine($"- {item.Name}: {item.Description}");
+                Console.WriteLine($"* {item.Name}: {item.Description}");
                 hasItems = true;
               }
             }
@@ -196,10 +225,12 @@ while (isrunning)
 
         Item newItem = new Item(itemName, itemDesc, active_user);
         items.Add(newItem);
+        File.AppendAllText("items.csv", $"{itemName}, {itemDesc},{active_user.UserName}{Environment.NewLine}");
         Console.WriteLine("Your item has been added, press ENTER to return");
         Console.ReadLine();
         currentMenu = Menu.Main;
         break;
+
     }
   }
 }
