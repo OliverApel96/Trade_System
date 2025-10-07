@@ -1,5 +1,4 @@
 ﻿using App;
-using Microsoft.VisualBasic;
 
 //listor med användare, items och trades som lagras i csv-filer
 List<User> users = new List<User>();
