@@ -5,4 +5,3 @@ När man loggar in får man välja att kolla igenom sina egna items, lägga till
 
 Jag har valt att använda klasser i min kod för att strukturera upp funktionaliteten och underlättar att arbeta med användare som objekt, istället för att ha strängar överallt i koden. 
 Jag har valt att inte använda arv i min kod eftersom att för att mina klasser inte delar egenskaper som skulle göra det effektivt. 
-# Trade_System
